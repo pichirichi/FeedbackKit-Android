@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="FEEDBACK_TITLE">Enviar comentarios</string>
+    <string name="FEEDBACK_TYPE_LABEL">Tipo</string>
+    <string name="FEEDBACK_TYPE_BUG">Error</string>
+    <string name="FEEDBACK_TYPE_FEATURE">Función solicitada</string>
+    <string name="FEEDBACK_TYPE_HELP">Ayuda</string>
+    <string name="FEEDBACK_TYPE_OTHER">Otro</string>
+    <string name="FEEDBACK_MESSAGE_PLACEHOLDER">Describe tu problema o solicitud…</string>
+    <string name="FEEDBACK_MESSAGE_TOO_SHORT">Por favor describe tu problema o solicitud (al menos 10 caracteres).</string>
+    <string name="FEEDBACK_ATTACH_IMAGE">Adjuntar imagen</string>
+    <string name="FEEDBACK_IMAGE_ATTACHED">Imagen adjunta</string>
+    <string name="FEEDBACK_REMOVE_IMAGE">Eliminar imagen</string>
+    <string name="FEEDBACK_WHAT_WE_COLLECT">Qué incluimos con tu informe</string>
+    <string name="FEEDBACK_COLLECTED_INFO">Versión de la app, modelo del dispositivo, versión de Android, idioma, configuración de la app y configuración de accesibilidad. Una imagen adjunta también se envía al desarrollador.</string>
+    <string name="FEEDBACK_SUBMIT_BUTTON">Enviar</string>
+    <string name="FEEDBACK_SENDING">Enviando…</string>
+    <string name="FEEDBACK_SUCCESS_TOAST">Informe enviado. ¡Gracias!</string>
+    <string name="FEEDBACK_ERROR_MESSAGE">Error al enviar. Por favor inténtalo de nuevo.</string>
+    <string name="FEEDBACK_EMAIL_LABEL">Correo electrónico (opcional)</string>
+    <string name="FEEDBACK_EMAIL_PLACEHOLDER">tu@email.com</string>
+    <string name="FEEDBACK_EMAIL_FOOTER">Para poder responderte directamente.</string>
+    <string name="FEEDBACK_EMAIL_INVALID">Por favor ingresa una dirección de correo válida.</string>
+    <string name="FEEDBACK_NO_EMAIL_TITLE">¿Enviar sin correo electrónico?</string>
+    <string name="FEEDBACK_NO_EMAIL_MESSAGE">No podremos hacer seguimiento contigo directamente.</string>
+    <string name="FEEDBACK_NO_EMAIL_SEND">Enviar de todas formas</string>
+    <string name="FEEDBACK_NO_EMAIL_ADD">Agregar correo</string>
+</resources>

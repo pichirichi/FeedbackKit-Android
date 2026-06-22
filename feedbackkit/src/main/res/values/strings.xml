@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="FEEDBACK_TITLE">Send Feedback</string>
+    <string name="FEEDBACK_TYPE_LABEL">Type</string>
+    <string name="FEEDBACK_TYPE_BUG">Bug</string>
+    <string name="FEEDBACK_TYPE_FEATURE">Feature Request</string>
+    <string name="FEEDBACK_TYPE_HELP">Help</string>
+    <string name="FEEDBACK_TYPE_OTHER">Other</string>
+    <string name="FEEDBACK_MESSAGE_PLACEHOLDER">Describe your issue or request…</string>
+    <string name="FEEDBACK_MESSAGE_TOO_SHORT">Please describe your issue or request (at least 10 characters).</string>
+    <string name="FEEDBACK_ATTACH_IMAGE">Attach Image</string>
+    <string name="FEEDBACK_IMAGE_ATTACHED">Image attached</string>
+    <string name="FEEDBACK_REMOVE_IMAGE">Remove image</string>
+    <string name="FEEDBACK_WHAT_WE_COLLECT">What we include with your report</string>
+    <string name="FEEDBACK_COLLECTED_INFO">App version, device model, Android version, language, app settings, and accessibility settings. An attached image is also sent to the developer.</string>
+    <string name="FEEDBACK_SUBMIT_BUTTON">Send</string>
+    <string name="FEEDBACK_SENDING">Sending…</string>
+    <string name="FEEDBACK_SUCCESS_TOAST">Report sent. Thank you!</string>
+    <string name="FEEDBACK_ERROR_MESSAGE">Failed to send. Please try again.</string>
+    <string name="FEEDBACK_EMAIL_LABEL">Email (optional)</string>
+    <string name="FEEDBACK_EMAIL_PLACEHOLDER">your@email.com</string>
+    <string name="FEEDBACK_EMAIL_FOOTER">So we can reply to you directly.</string>
+    <string name="FEEDBACK_EMAIL_INVALID">Please enter a valid email address.</string>
+    <string name="FEEDBACK_NO_EMAIL_TITLE">Send without email?</string>
+    <string name="FEEDBACK_NO_EMAIL_MESSAGE">We won\'t be able to follow up with you directly.</string>
+    <string name="FEEDBACK_NO_EMAIL_SEND">Send Anyway</string>
+    <string name="FEEDBACK_NO_EMAIL_ADD">Add Email</string>
+</resources>

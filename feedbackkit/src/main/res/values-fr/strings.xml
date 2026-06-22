@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="FEEDBACK_TITLE">Envoyer des commentaires</string>
+    <string name="FEEDBACK_TYPE_LABEL">Type</string>
+    <string name="FEEDBACK_TYPE_BUG">Bug</string>
+    <string name="FEEDBACK_TYPE_FEATURE">Demande de fonctionnalité</string>
+    <string name="FEEDBACK_TYPE_HELP">Aide</string>
+    <string name="FEEDBACK_TYPE_OTHER">Autre</string>
+    <string name="FEEDBACK_MESSAGE_PLACEHOLDER">Décrivez votre problème ou demande…</string>
+    <string name="FEEDBACK_MESSAGE_TOO_SHORT">Veuillez décrire votre problème ou demande (au moins 10 caractères).</string>
+    <string name="FEEDBACK_ATTACH_IMAGE">Joindre une image</string>
+    <string name="FEEDBACK_IMAGE_ATTACHED">Image jointe</string>
+    <string name="FEEDBACK_REMOVE_IMAGE">Supprimer l\'image</string>
+    <string name="FEEDBACK_WHAT_WE_COLLECT">Ce que nous incluons avec votre rapport</string>
+    <string name="FEEDBACK_COLLECTED_INFO">Version de l\'app, modèle de l\'appareil, version Android, langue, paramètres de l\'app et paramètres d\'accessibilité. Une image jointe est également envoyée au développeur.</string>
+    <string name="FEEDBACK_SUBMIT_BUTTON">Envoyer</string>
+    <string name="FEEDBACK_SENDING">Envoi…</string>
+    <string name="FEEDBACK_SUCCESS_TOAST">Rapport envoyé. Merci !</string>
+    <string name="FEEDBACK_ERROR_MESSAGE">Échec de l\'envoi. Veuillez réessayer.</string>
+    <string name="FEEDBACK_EMAIL_LABEL">Email (facultatif)</string>
+    <string name="FEEDBACK_EMAIL_PLACEHOLDER">votre@email.com</string>
+    <string name="FEEDBACK_EMAIL_FOOTER">Pour pouvoir vous répondre directement.</string>
+    <string name="FEEDBACK_EMAIL_INVALID">Veuillez saisir une adresse e-mail valide.</string>
+    <string name="FEEDBACK_NO_EMAIL_TITLE">Envoyer sans email ?</string>
+    <string name="FEEDBACK_NO_EMAIL_MESSAGE">Nous ne pourrons pas vous répondre directement.</string>
+    <string name="FEEDBACK_NO_EMAIL_SEND">Envoyer quand même</string>
+    <string name="FEEDBACK_NO_EMAIL_ADD">Ajouter un email</string>
+</resources>

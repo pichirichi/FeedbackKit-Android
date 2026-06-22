@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="FEEDBACK_TITLE">Enviar comentários</string>
+    <string name="FEEDBACK_TYPE_LABEL">Tipo</string>
+    <string name="FEEDBACK_TYPE_BUG">Erro</string>
+    <string name="FEEDBACK_TYPE_FEATURE">Solicitação de recurso</string>
+    <string name="FEEDBACK_TYPE_HELP">Ajuda</string>
+    <string name="FEEDBACK_TYPE_OTHER">Outro</string>
+    <string name="FEEDBACK_MESSAGE_PLACEHOLDER">Descreva seu problema ou solicitação…</string>
+    <string name="FEEDBACK_MESSAGE_TOO_SHORT">Por favor descreva seu problema ou solicitação (pelo menos 10 caracteres).</string>
+    <string name="FEEDBACK_ATTACH_IMAGE">Anexar imagem</string>
+    <string name="FEEDBACK_IMAGE_ATTACHED">Imagem anexada</string>
+    <string name="FEEDBACK_REMOVE_IMAGE">Remover imagem</string>
+    <string name="FEEDBACK_WHAT_WE_COLLECT">O que incluímos no seu relatório</string>
+    <string name="FEEDBACK_COLLECTED_INFO">Versão do app, modelo do dispositivo, versão do Android, idioma, configurações do app e configurações de acessibilidade. Uma imagem anexada também é enviada ao desenvolvedor.</string>
+    <string name="FEEDBACK_SUBMIT_BUTTON">Enviar</string>
+    <string name="FEEDBACK_SENDING">Enviando…</string>
+    <string name="FEEDBACK_SUCCESS_TOAST">Relatório enviado. Obrigado!</string>
+    <string name="FEEDBACK_ERROR_MESSAGE">Falha ao enviar. Por favor tente novamente.</string>
+    <string name="FEEDBACK_EMAIL_LABEL">E-mail (opcional)</string>
+    <string name="FEEDBACK_EMAIL_PLACEHOLDER">seu@email.com</string>
+    <string name="FEEDBACK_EMAIL_FOOTER">Para podermos responder diretamente a você.</string>
+    <string name="FEEDBACK_EMAIL_INVALID">Por favor insira um endereço de e-mail válido.</string>
+    <string name="FEEDBACK_NO_EMAIL_TITLE">Enviar sem e-mail?</string>
+    <string name="FEEDBACK_NO_EMAIL_MESSAGE">Não poderemos dar continuidade diretamente com você.</string>
+    <string name="FEEDBACK_NO_EMAIL_SEND">Enviar mesmo assim</string>
+    <string name="FEEDBACK_NO_EMAIL_ADD">Adicionar e-mail</string>
+</resources>
