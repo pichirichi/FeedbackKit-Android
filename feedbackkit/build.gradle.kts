@@ -58,7 +58,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "com.github.pichirichi"
                 artifactId = "FeedbackKit-Android"
-                version = "1.0.0"
+                version = "1.0.1"
             }
         }
     }
