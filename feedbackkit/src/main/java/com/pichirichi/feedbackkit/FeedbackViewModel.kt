@@ -27,6 +27,10 @@ import java.util.Locale
 
 private const val TAG = "FeedbackKit"
 
+// Attachments are just bug-report screenshots that get JPEG-compressed to ≤800KB anyway
+// (see encodeImage), so decoding at full camera resolution wastes memory for no benefit.
+private const val MAX_IMAGE_DIMENSION = 1600
+
 private val EMAIL_REGEX = Regex("^[A-Z0-9a-z._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}\$")
 
 data class FeedbackUiState(
@@ -82,12 +86,31 @@ internal class FeedbackViewModel(
     fun loadImage(uri: Uri) {
         viewModelScope.launch(Dispatchers.IO) {
             runCatching {
-                val bitmap = context.contentResolver.openInputStream(uri)?.use { stream ->
-                    BitmapFactory.decodeStream(stream)
-                }
+                val bitmap = decodeSampledBitmap(uri, MAX_IMAGE_DIMENSION)
                 _state.update { it.copy(attachedBitmap = bitmap) }
             }.onFailure { Log.e(TAG, "Failed to load feedback image", it) }
         }
+    }
+
+    private fun decodeSampledBitmap(uri: Uri, maxDimension: Int): Bitmap? {
+        val cr = context.contentResolver
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        cr.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+            ?: return null
+
+        val options = BitmapFactory.Options().apply {
+            inSampleSize = calculateInSampleSize(bounds.outWidth, bounds.outHeight, maxDimension)
+        }
+        return cr.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
+    }
+
+    private fun calculateInSampleSize(width: Int, height: Int, maxDimension: Int): Int {
+        var inSampleSize = 1
+        val largestSide = maxOf(width, height)
+        while (largestSide / inSampleSize > maxDimension) {
+            inSampleSize *= 2
+        }
+        return inSampleSize
     }
 
     fun removeImage() {
