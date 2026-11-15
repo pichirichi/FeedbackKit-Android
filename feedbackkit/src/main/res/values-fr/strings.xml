@@ -25,4 +25,6 @@
     <string name="FEEDBACK_NO_EMAIL_MESSAGE">Nous ne pourrons pas vous répondre directement.</string>
     <string name="FEEDBACK_NO_EMAIL_SEND">Envoyer quand même</string>
     <string name="FEEDBACK_NO_EMAIL_ADD">Ajouter un email</string>
+    <string name="FEEDBACK_UPGRADE_REQUIRED">Cette version de l\'application ne peut plus envoyer de commentaires. Veuillez la mettre à jour vers la dernière version.</string>
+    <string name="FEEDBACK_UPDATE_APP">Mettre à jour l\'app</string>
 </resources>

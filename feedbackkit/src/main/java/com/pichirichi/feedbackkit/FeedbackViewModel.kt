@@ -43,7 +43,8 @@ data class FeedbackUiState(
 ) {
     val isMessageValid: Boolean get() = message.trim().length >= 10
     val isEmailValid: Boolean get() = replyEmail.isEmpty() || EMAIL_REGEX.matches(replyEmail)
-    val canSubmit: Boolean get() = isMessageValid && isEmailValid && submissionState !is SubmissionState.Submitting
+    val canSubmit: Boolean get() = isMessageValid && isEmailValid &&
+        submissionState !is SubmissionState.Submitting && submissionState !is SubmissionState.UpgradeRequired
 }
 
 sealed class SubmissionState {
@@ -51,6 +52,9 @@ sealed class SubmissionState {
     object Submitting : SubmissionState()
     object Success : SubmissionState()
     data class Failure(val error: String) : SubmissionState()
+
+    /** The backend rejected this FeedbackKit version; the user must update the app. */
+    object UpgradeRequired : SubmissionState()
 }
 
 /**
@@ -62,11 +66,12 @@ internal class FeedbackViewModel(
     context: Context,
     cloudFunctionUrl: String,
     private val additionalContext: Map<String, String>,
+    appCheckTokenProvider: (suspend () -> String?)? = null,
 ) : ViewModel() {
 
     // Hold the application context to avoid leaking an Activity/Composition context.
     private val context: Context = context.applicationContext
-    private val feedbackService = FeedbackService(cloudFunctionUrl)
+    private val feedbackService = FeedbackService(cloudFunctionUrl, appCheckTokenProvider)
 
     private val _state = MutableStateFlow(FeedbackUiState())
     val state: StateFlow<FeedbackUiState> = _state.asStateFlow()
@@ -130,7 +135,12 @@ internal class FeedbackViewModel(
                     _state.update { it.copy(submissionState = SubmissionState.Success) }
                 },
                 onFailure = { e ->
-                    _state.update { it.copy(submissionState = SubmissionState.Failure(e.message ?: "")) }
+                    val next = if (e is FeedbackSubmitException && e.upgradeRequired) {
+                        SubmissionState.UpgradeRequired
+                    } else {
+                        SubmissionState.Failure(e.message ?: "")
+                    }
+                    _state.update { it.copy(submissionState = next) }
                 },
             )
         }
@@ -189,6 +199,7 @@ internal class FeedbackViewModel(
             if (imageBase64 != null) put("imageBase64", imageBase64)
 
             // Device & app
+            put("feedbackKitVersion", FeedbackKitVersion.CURRENT)
             put("appId", appId)
             put("appName", appName)
             put("appVersion", appVersion)
@@ -210,12 +221,13 @@ internal class FeedbackViewModel(
             put("closedCaptioningEnabled", closedCaptioningEnabled)
             put("monoAudioEnabled", monoAudioEnabled)
 
-            // The library owns "platform"; the host supplies everything app-specific.
+            // The host supplies everything app-specific. The library owns "platform", so it is
+            // written last and a host key with the same name can't override it.
             put("additionalContext", JSONObject().apply {
-                put("platform", "Android")
                 for ((key, value) in additionalContext) {
                     put(key, value)
                 }
+                put("platform", "Android")
             })
         }
     }
@@ -258,10 +270,11 @@ internal class FeedbackViewModel(
             context: Context,
             cloudFunctionUrl: String,
             additionalContext: Map<String, String>,
+            appCheckTokenProvider: (suspend () -> String?)? = null,
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return FeedbackViewModel(context, cloudFunctionUrl, additionalContext) as T
+                return FeedbackViewModel(context, cloudFunctionUrl, additionalContext, appCheckTokenProvider) as T
             }
         }
     }
