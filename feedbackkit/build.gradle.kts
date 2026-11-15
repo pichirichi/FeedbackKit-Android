@@ -5,16 +5,20 @@ plugins {
     id("maven-publish")
 }
 
+val feedbackKitVersion = providers.gradleProperty("feedbackKitVersion").get()
+
 android {
     namespace = "com.pichirichi.feedbackkit"
     compileSdk = 36
 
     defaultConfig {
         minSdk = 26
+        buildConfigField("String", "FEEDBACKKIT_VERSION", "\"$feedbackKitVersion\"")
     }
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     compileOptions {
@@ -48,6 +52,9 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     // org.json ships with the Android platform — no dependency required.
     // NO Hilt. NO Timber — logs via android.util.Log so consumers aren't forced to add them.
+
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")  // real org.json for JVM unit tests (Android's is a stub)
 }
 
 // JitPack consumes this publication. Coordinate: com.github.pichirichi:FeedbackKit-Android:<tag>
@@ -58,7 +65,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "com.github.pichirichi"
                 artifactId = "FeedbackKit-Android"
-                version = "1.0.1"
+                version = feedbackKitVersion
             }
         }
     }

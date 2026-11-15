@@ -29,7 +29,7 @@ dependencyResolutionManagement {
 
 App `build.gradle.kts`:
 ```kotlin
-implementation("com.github.pichirichi:FeedbackKit-Android:1.0.0")
+implementation("com.github.pichirichi:FeedbackKit-Android:1.2.0")
 ```
 
 ## Usage
@@ -45,11 +45,24 @@ FeedbackScreen(
         "halachicMethod" to "GRA",
         // …any app-specific settings; the library adds "platform" = "Android" itself
     ),
+    // Where "Update App" goes if the backend rejects this FeedbackKit version (HTTP 426).
+    // Defaults to this app's Google Play page.
+    updateUrl = null,
+    // Firebase App Check token, sent as X-Firebase-AppCheck. The library has no Firebase dependency.
+    appCheckTokenProvider = { Firebase.appCheck.getAppCheckToken(false).await().token },
 )
 ```
 
 The report payload includes `appId` (package name), `appName` (English launcher label), app/build
-version, device model, OS version, locale, accessibility flags, and the merged `additionalContext`.
+version, device model, OS version, locale, accessibility flags, `feedbackKitVersion`, and the merged
+`additionalContext`.
+
+## Versioning
+
+FeedbackKit Android, iOS and Web share one version number, sent with every report as
+`feedbackKitVersion`. The single source is `feedbackKitVersion` in `gradle.properties`, which also
+sets the published artifact version. See `VERSIONING.md` in the FeedbackKit workspace for the rules
+and the wire contract.
 
 ## Requirements
 
@@ -59,9 +72,10 @@ version, device model, OS version, locale, accessibility flags, and the merged `
 ## Publishing a release
 
 ```bash
-git tag 1.0.0 && git push origin 1.0.0
+# after bumping feedbackKitVersion in gradle.properties
+git tag 1.2.0 && git push origin 1.2.0
 ```
-Then trigger the JitPack build at <https://jitpack.io/#pichirichi/FeedbackKit-Android/1.0.0>.
+Then trigger the JitPack build at <https://jitpack.io/#pichirichi/FeedbackKit-Android/1.2.0>.
 
 ## License
 

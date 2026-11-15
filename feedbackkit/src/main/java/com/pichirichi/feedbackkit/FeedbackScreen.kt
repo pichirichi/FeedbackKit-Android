@@ -56,6 +56,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -84,6 +87,11 @@ private val CornerMedium = 12.dp
  * @param tintColor accent color for buttons and highlights; defaults to the host's primary.
  * @param additionalContext app-specific key/value pairs merged into the report's
  *   `additionalContext` (the library adds `"platform": "Android"` itself).
+ * @param updateUrl where "Update App" goes if the backend rejects this FeedbackKit version.
+ *   Defaults to this app's Google Play page.
+ * @param appCheckTokenProvider returns a Firebase App Check token, sent as the
+ *   `X-Firebase-AppCheck` header. FeedbackKit has no Firebase dependency; the host fetches the
+ *   token, e.g. `{ Firebase.appCheck.getAppCheckToken(false).await().token }`.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -93,10 +101,12 @@ fun FeedbackScreen(
     modifier: Modifier = Modifier,
     tintColor: Color = MaterialTheme.colorScheme.primary,
     additionalContext: Map<String, String> = emptyMap(),
+    updateUrl: String? = null,
+    appCheckTokenProvider: (suspend () -> String?)? = null,
 ) {
     val context = LocalContext.current
     val viewModel: FeedbackViewModel = viewModel(
-        factory = FeedbackViewModel.provideFactory(context, cloudFunctionUrl, additionalContext),
+        factory = FeedbackViewModel.provideFactory(context, cloudFunctionUrl, additionalContext, appCheckTokenProvider),
     )
 
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -363,6 +373,23 @@ fun FeedbackScreen(
                         .padding(top = SpacingSm),
                 ) {
                     when (val sub = state.submissionState) {
+                        is SubmissionState.UpgradeRequired -> {
+                            Text(
+                                text = stringResource(R.string.FEEDBACK_UPGRADE_REQUIRED),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.error,
+                                modifier = Modifier
+                                    .padding(bottom = SpacingSm)
+                                    .semantics { liveRegion = LiveRegionMode.Polite },
+                            )
+                            Button(
+                                onClick = { openUpdatePage(context, updateUrl) },
+                                colors = ButtonDefaults.buttonColors(containerColor = tintColor),
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text(stringResource(R.string.FEEDBACK_UPDATE_APP))
+                            }
+                        }
                         is SubmissionState.Idle, is SubmissionState.Failure -> {
                             Button(
                                 onClick = {
@@ -383,7 +410,9 @@ fun FeedbackScreen(
                                     text = stringResource(R.string.FEEDBACK_ERROR_MESSAGE),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.error,
-                                    modifier = Modifier.padding(top = SpacingXs),
+                                    modifier = Modifier
+                                        .padding(top = SpacingXs)
+                                        .semantics { liveRegion = LiveRegionMode.Polite },
                                 )
                             }
                         }
@@ -447,3 +476,23 @@ private val FeedbackType.labelResId: Int
         FeedbackType.Help -> R.string.FEEDBACK_TYPE_HELP
         FeedbackType.Other -> R.string.FEEDBACK_TYPE_OTHER
     }
+
+/** Opens [updateUrl], or this app's Play Store listing (store app first, then the web page). */
+private fun openUpdatePage(context: android.content.Context, updateUrl: String?) {
+    val pkg = context.packageName
+    val candidates = listOfNotNull(
+        updateUrl,
+        "market://details?id=$pkg",
+        "https://play.google.com/store/apps/details?id=$pkg",
+    )
+    for (url in candidates) {
+        val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))
+            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        try {
+            context.startActivity(intent)
+            return
+        } catch (_: android.content.ActivityNotFoundException) {
+            // try the next candidate
+        }
+    }
+}
