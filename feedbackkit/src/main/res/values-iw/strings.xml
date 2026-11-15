@@ -25,4 +25,6 @@
     <string name="FEEDBACK_NO_EMAIL_MESSAGE">לא נוכל לעקוב אחר הפנייה שלך ישירות.</string>
     <string name="FEEDBACK_NO_EMAIL_SEND">שלח בכל מקרה</string>
     <string name="FEEDBACK_NO_EMAIL_ADD">הוסף אימייל</string>
+    <string name="FEEDBACK_UPGRADE_REQUIRED">גרסה זו של האפליקציה כבר לא יכולה לשלוח משוב. יש לעדכן לגרסה האחרונה.</string>
+    <string name="FEEDBACK_UPDATE_APP">עדכון האפליקציה</string>
 </resources>

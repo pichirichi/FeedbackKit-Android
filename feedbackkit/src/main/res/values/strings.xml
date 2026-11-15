@@ -25,4 +25,6 @@
     <string name="FEEDBACK_NO_EMAIL_MESSAGE">We won\'t be able to follow up with you directly.</string>
     <string name="FEEDBACK_NO_EMAIL_SEND">Send Anyway</string>
     <string name="FEEDBACK_NO_EMAIL_ADD">Add Email</string>
+    <string name="FEEDBACK_UPGRADE_REQUIRED">This version of the app can no longer send feedback. Please update to the latest version.</string>
+    <string name="FEEDBACK_UPDATE_APP">Update App</string>
 </resources>
