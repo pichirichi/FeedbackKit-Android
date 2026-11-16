@@ -64,6 +64,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -452,6 +453,20 @@ fun FeedbackScreen(
                         }
                     }
                 }
+            }
+
+            // ── Kit version ───────────────────────────────────────────────────
+            // Lets support (and testers) see which kit built the report at a glance.
+            item {
+                Text(
+                    text = "FeedbackKit ${FeedbackKitVersion.CURRENT}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = SpacingSm, bottom = SpacingMd),
+                )
             }
         }
     }
