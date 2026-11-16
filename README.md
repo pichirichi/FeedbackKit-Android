@@ -29,7 +29,7 @@ dependencyResolutionManagement {
 
 App `build.gradle.kts`:
 ```kotlin
-implementation("com.github.pichirichi:FeedbackKit-Android:1.2.0")
+implementation("com.github.pichirichi:FeedbackKit-Android:1.2.1")
 ```
 
 ## Usage
